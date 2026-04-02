@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card_buoy"
+    android:padding="18dp"
+    android:layout_marginBottom="12dp">
+
+    <!-- Row 1: Buoy ID + Status -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ID PELAMPUNG"
+                android:textColor="@color/blue_300"
+                android:textSize="10sp"
+                android:letterSpacing="0.08" />
+
+            <TextView
+                android:id="@+id/tvBuoyId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BUOY-001"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDeviceEui"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="EUI: AA:BB:CC:DD"
+                android:textColor="@color/blue_300"
+                android:textSize="11sp" />
+
+        </LinearLayout>
+
+        <!-- Status Badge -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Online"
+            android:textColor="@color/color_online"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_badge_online"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp" />
+
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1AFFFFFF"
+        android:layout_marginBottom="14dp" />
+
+    <!-- Row 2: Lokasi -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="LOKASI"
+        android:textColor="@color/blue_300"
+        android:textSize="10sp"
+        android:letterSpacing="0.08"
+        android:layout_marginBottom="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="14dp">
+
+        <!-- Longitude -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Longitude"
+                android:textColor="@color/blue_200"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvLongitude"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="106.827200"
+                android:textColor="@color/white"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+
+        </LinearLayout>
+
+        <!-- Separator -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#20FFFFFF"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp" />
+
+        <!-- Latitude -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Latitude"
+                android:textColor="@color/blue_200"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvLatitude"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-6.208800"
+                android:textColor="@color/white"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Row 3: RSSI + Last Update -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sinyal RSSI"
+                android:textColor="@color/blue_200"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvRssi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-85 dBm"
+                android:textColor="@color/cyan_300"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="end">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Update Terakhir"
+                android:textColor="@color/blue_200"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvLastUpdate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--:--"
+                android:textColor="@color/blue_200"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Tombol Cek Lokasi (selalu tampil) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCekLokasi"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:text="Cek Lokasi di Maps"
+        android:textSize="13sp"
+        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        app:backgroundTint="@color/blue_700"
+        app:strokeColor="@color/blue_400"
+        app:strokeWidth="1dp"
+        app:cornerRadius="8dp"
+        android:layout_marginTop="14dp"
+        xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+    <!-- SOS Alert Section (hidden by default) -->
+    <LinearLayout
+        android:id="@+id/layoutSos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_badge_sos"
+        android:padding="14dp"
+        android:layout_marginTop="14dp"
+        android:visibility="gone">
+
+        <!-- SOS Label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SOS — KORBAN JATUH KE LAUT TERDETEKSI"
+            android:textColor="@color/color_sos"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Action Buttons Baris 1: Call + SMS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <!-- Call Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCallSar"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Hubungi SAR"
+                android:textSize="13sp"
+                android:textColor="@color/white"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                app:backgroundTint="#CC0D47A1"
+                app:cornerRadius="8dp"
+                android:layout_marginEnd="8dp"
+                xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+            <!-- SMS Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSmsSar"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Kirim SMS"
+                android:textSize="13sp"
+                android:textColor="@color/color_sos"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                app:backgroundTint="#1AFF1744"
+                app:strokeColor="@color/color_sos"
+                app:strokeWidth="1dp"
+                app:cornerRadius="8dp"
+                xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+        </LinearLayout>
+
+        <!-- Action Buttons Baris 2: Lihat Lokasi Korban di Maps -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMapsFromSos"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="Lihat Lokasi Korban di Maps"
+            android:textSize="13sp"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            app:backgroundTint="@color/blue_600"
+            app:cornerRadius="8dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+        <!-- SAR Info -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Basarnas Call Center: 115"
+            android:textColor="@color/blue_200"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

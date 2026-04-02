@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RESQ</string>
+    <string name="app_tagline">Rescue Monitoring System</string>
+    <string name="login_title">Selamat Datang</string>
+    <string name="login_subtitle">Masuk ke sistem monitoring RESQ</string>
+    <string name="register_title">Daftar Akun</string>
+    <string name="register_subtitle">Buat akun untuk akses sistem RESQ</string>
+    <string name="hint_name">Nama Lengkap</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Konfirmasi Password</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="btn_logout">Keluar</string>
+    <string name="text_no_account">Belum punya akun? <b>Daftar sekarang</b></string>
+    <string name="text_has_account">Sudah punya akun? <b>Masuk</b></string>
+    <string name="label_longitude">Longitude</string>
+    <string name="label_latitude">Latitude</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_sos">SOS</string>
+    <string name="mqtt_connecting">Menghubungkan...</string>
+    <string name="mqtt_connected">Terhubung</string>
+    <string name="mqtt_disconnected">Koneksi terputus</string>
+    <string name="error_empty_fields">Semua field harus diisi</string>
+    <string name="error_password_mismatch">Password tidak cocok</string>
+    <string name="error_login_failed">Username atau password salah</string>
+    <string name="error_username_exists">Username sudah digunakan</string>
+    <string name="success_register">Registrasi berhasil! Silakan login</string>
+
+    <!-- SAR / Basarnas Contacts -->
+    <string name="sar_phone">115</string>
+    <string name="sar_sms_number">115</string>
+    <string name="sar_sms_template">DARURAT! Korban jatuh ke laut terdeteksi oleh sistem RESQ. ID Pelampung: %1$s | Longitude: %2$s | Latitude: %3$s | Waktu: %4$s. Mohon segera dikirim tim SAR.</string>
+    <string name="btn_call_sar">Hubungi SAR</string>
+    <string name="btn_sms_sar">Kirim SMS</string>
+    <string name="btn_cek_lokasi">Cek Lokasi di Maps</string>
+    <string name="btn_maps_sos">Lihat Lokasi Korban di Maps</string>
+</resources>

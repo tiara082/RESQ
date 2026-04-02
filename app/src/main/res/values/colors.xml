@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Blue Palette -->
+    <color name="blue_900">#0A1628</color>
+    <color name="blue_800">#0D2137</color>
+    <color name="blue_700">#0F3460</color>
+    <color name="blue_600">#1565C0</color>
+    <color name="blue_500">#1976D2</color>
+    <color name="blue_400">#42A5F5</color>
+    <color name="blue_300">#64B5F6</color>
+    <color name="blue_200">#90CAF9</color>
+    <color name="blue_100">#BBDEFB</color>
+    <color name="blue_50">#E3F2FD</color>
+
+    <!-- Accent / Cyan -->
+    <color name="cyan_400">#26C6DA</color>
+    <color name="cyan_300">#4DD0E1</color>
+    <color name="cyan_200">#80DEEA</color>
+
+    <!-- Status Colors -->
+    <color name="color_online">#00E676</color>
+    <color name="color_warning">#FFB300</color>
+    <color name="color_danger">#EF5350</color>
+    <color name="color_sos">#FF1744</color>
+
+    <!-- Neutral -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="gray_100">#F5F5F5</color>
+    <color name="gray_300">#E0E0E0</color>
+    <color name="gray_600">#757575</color>
+    <color name="gray_800">#424242</color>
+
+    <!-- Card / Surface -->
+    <color name="card_dark">#0D2137</color>
+    <color name="card_mid">#112240</color>
+    <color name="surface_dark">#0A1628</color>
+
+    <!-- Gradient colors for splash -->
+    <color name="gradient_start">#0A1628</color>
+    <color name="gradient_end">#0F3460</color>
+
+    <!-- Transparent -->
+    <color name="transparent">#00000000</color>
+    <color name="overlay_dark">#99000000</color>
+    <color name="overlay_blue">#220F3460</color>
+</resources>
