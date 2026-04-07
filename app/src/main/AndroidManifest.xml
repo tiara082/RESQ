@@ -7,6 +7,17 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <!-- Large Screen / Desktop Support -->
+    <uses-sdk tools:overrideLibrary="org.eclipse.paho.android.service" />
+
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:resizeable="true"
+        android:smallScreens="true"
+        android:xlargeScreens="true" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -26,23 +37,55 @@
         <activity
             android:name=".LoginActivity"
             android:exported="true"
+            android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Default window size on ChromeOS / Desktop (freeform windowing) -->
+            <layout
+                android:defaultWidth="960dp"
+                android:defaultHeight="680dp"
+                android:gravity="center"
+                android:minWidth="400dp"
+                android:minHeight="500dp" />
+
         </activity>
 
         <!-- Register Screen -->
         <activity
             android:name=".RegisterActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:resizeableActivity="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <layout
+                android:defaultWidth="960dp"
+                android:defaultHeight="720dp"
+                android:gravity="center"
+                android:minWidth="400dp"
+                android:minHeight="560dp" />
+
+        </activity>
 
         <!-- Dashboard Screen -->
         <activity
             android:name=".DashboardActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:resizeableActivity="true">
+
+            <!-- Dashboard default: landscape wide window for desktop -->
+            <layout
+                android:defaultWidth="1280dp"
+                android:defaultHeight="800dp"
+                android:gravity="center"
+                android:minWidth="500dp"
+                android:minHeight="400dp" />
+
+        </activity>
 
     </application>
 

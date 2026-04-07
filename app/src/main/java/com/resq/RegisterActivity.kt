@@ -1,6 +1,7 @@
 package com.resq
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.text.Html
 import android.widget.Toast
@@ -31,12 +32,31 @@ class RegisterActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_register)
+
+        // Pilih layout berdasarkan lebar window aktual (penting untuk ChromeOS/desktop)
+        val windowWidthDp = getWindowWidthDp()
+        val layoutRes = if (windowWidthDp >= 600) {
+            R.layout.activity_register_sw600dp
+        } else {
+            R.layout.activity_register
+        }
+        setContentView(layoutRes)
 
         dbHelper = DatabaseHelper(this)
 
         initViews()
         setupListeners()
+    }
+
+    private fun getWindowWidthDp(): Int {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val metrics = windowManager.currentWindowMetrics
+            val density = resources.displayMetrics.density
+            (metrics.bounds.width() / density).toInt()
+        } else {
+            @Suppress("DEPRECATION")
+            resources.configuration.screenWidthDp
+        }
     }
 
     private fun initViews() {

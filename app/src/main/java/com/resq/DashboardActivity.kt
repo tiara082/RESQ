@@ -1,6 +1,7 @@
 package com.resq
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -38,7 +39,16 @@ class DashboardActivity : AppCompatActivity(), MqttManager.MqttListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_dashboard)
+
+        // Pilih layout berdasarkan lebar window AKTUAL
+        // (sw600dp qualifier hanya pakai ukuran layar, bukan window di freeform/ChromeOS)
+        val windowWidthDp = getWindowWidthDpEarly()
+        val layoutRes = when {
+            windowWidthDp >= 840 -> R.layout.activity_dashboard_sw840dp
+            windowWidthDp >= 600 -> R.layout.activity_dashboard_sw600dp
+            else                 -> R.layout.activity_dashboard
+        }
+        setContentView(layoutRes)
 
         sessionManager = SessionManager(this)
 
@@ -70,12 +80,31 @@ class DashboardActivity : AppCompatActivity(), MqttManager.MqttListener {
         tvGreeting.text = "Halo, ${sessionManager.getUserName()}"
     }
 
+    /**
+     * Ambil lebar window AKTUAL dalam dp — bisa dipanggil sebelum maupun sesudah setContentView.
+     * Penting untuk ChromeOS/desktop freeform mode:
+     * resources.configuration.smallestScreenWidthDp = ukuran LAYAR (selalu besar),
+     * sedangkan currentWindowMetrics = ukuran WINDOW saat ini (bisa sempit di freeform).
+     */
+    private fun getWindowWidthDpEarly(): Int {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val metrics = windowManager.currentWindowMetrics
+            val density = resources.displayMetrics.density
+            (metrics.bounds.width() / density).toInt()
+        } else {
+            @Suppress("DEPRECATION")
+            resources.configuration.screenWidthDp
+        }
+    }
+
     private fun setupRecyclerView() {
         adapter = BuoyAdapter()
 
-        // Gunakan 2-kolom grid di tablet besar (sw840dp ke atas)
-        val smallestWidthDp = resources.configuration.smallestScreenWidthDp
-        rvBuoys.layoutManager = if (smallestWidthDp >= 840) {
+        // Deteksi lebar window AKTUAL (bukan lebar layar)
+        // Desktop/ChromeOS wide window (>= 840dp) → 2 kolom grid
+        // Lainnya → 1 kolom LinearLayout
+        val windowWidthDp = getWindowWidthDpEarly()
+        rvBuoys.layoutManager = if (windowWidthDp >= 840) {
             GridLayoutManager(this, 2)
         } else {
             LinearLayoutManager(this)
