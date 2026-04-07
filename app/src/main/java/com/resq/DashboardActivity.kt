@@ -9,6 +9,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -71,7 +72,15 @@ class DashboardActivity : AppCompatActivity(), MqttManager.MqttListener {
 
     private fun setupRecyclerView() {
         adapter = BuoyAdapter()
-        rvBuoys.layoutManager = LinearLayoutManager(this)
+
+        // Gunakan 2-kolom grid di tablet besar (sw840dp ke atas)
+        val smallestWidthDp = resources.configuration.smallestScreenWidthDp
+        rvBuoys.layoutManager = if (smallestWidthDp >= 840) {
+            GridLayoutManager(this, 2)
+        } else {
+            LinearLayoutManager(this)
+        }
+
         rvBuoys.adapter = adapter
     }
 
